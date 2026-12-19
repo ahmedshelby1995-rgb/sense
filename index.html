@@ -1,210 +1,107 @@
 <!DOCTYPE html>
-<html lang="ar"><head><meta charset="utf-8"><title>SENSE</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14233f"><meta name="robots" content="noindex">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>SENSE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14233f"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SENSE">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<style>:root{--color-fg:#1a1d24;--color-fg-muted:#666b76;--color-bg:#f5f5f2;--color-panel:#fff;--color-border-line:#e2e2dc;--color-ok:#2e7d32;--color-warn:#a86500;--color-bad:#c0392b;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:22px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:18px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;--cds-chart-grid:#e8e6df;--cds-text-secondary:#666b76;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.14)}
-body{margin:0;background:var(--color-bg);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
-#app{padding:16px;max-width:1280px;margin:auto}
-#login{min-height:100vh;display:grid;place-items:center;background:#14233f;direction:rtl;padding:16px;box-sizing:border-box}
-#login form{background:#fff;border-radius:16px;padding:28px 24px;width:min(360px,100%);box-sizing:border-box;display:grid;gap:14px}
-#login h1{margin:0;font-size:24px;color:#14233f}#login label{display:grid;gap:6px;font-size:14px;color:#555}
-#login input{font:inherit;font-size:16px;padding:12px;border:1px solid #d5d5cf;border-radius:10px;width:100%;box-sizing:border-box;direction:ltr}
-#login button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:10px;background:#b8912f;color:#fff;cursor:pointer}#login button:disabled{opacity:.6}
-#login p{margin:0;color:#c0392b;font-size:14px;min-height:20px}
-#bar{display:flex;gap:12px;align-items:center;justify-content:flex-end;direction:rtl;font-size:13px;color:var(--color-fg-muted);margin-bottom:8px}#bar button{font:inherit;background:none;border:1px solid var(--color-border-line);border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--color-fg)}
-.dash-select{font:inherit;padding:7px 10px;border:1px solid var(--color-border-line);border-radius:10px;background-color:var(--color-panel)}
-#wait{direction:rtl;text-align:center;padding:80px 16px;color:var(--color-fg-muted)}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#login form>div.inst{border-top:1px solid #eee;padding-top:14px;display:grid;gap:8px;font-size:14px;color:#444}
-.btn2{font:inherit!important;background:#14233f!important;color:#fff!important;border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
-#bar{justify-content:space-between}#bar>div{display:flex;gap:8px;align-items:center}#bell{position:relative}#dot{position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#c0392b}
-#note{direction:rtl;display:grid;gap:14px;max-width:640px;margin:auto}#note .box{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px;display:grid;gap:10px}
-#note h2{margin:0;font-size:18px}#note input,#note textarea,#note select{font:inherit;font-size:16px;padding:10px;border:1px solid #d5d5cf;border-radius:10px;width:100%;box-sizing:border-box;background:#fff;color:inherit}
-#note article{border-bottom:1px solid var(--color-border-line);padding:10px 0}#note article:last-child{border:0}#note article b{display:block}#note small{color:var(--color-fg-muted)}#note p{margin:0;white-space:pre-wrap}
-
-.ph-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ph-ctl input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--color-border-line);border-radius:10px;text-align:center;flex:1 1 200px;max-width:320px;min-width:0}
-.ph-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
-.ph-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px;display:grid;grid-template-columns:104px 1fr;gap:10px;align-content:start;align-items:center}
-.ph-card h3{margin:0;font-size:17px;font-weight:600}.ph-body{display:grid;gap:2px;justify-items:center}
-.ph-pic{border:0;padding:0;background:#eceae3;border-radius:10px;overflow:hidden;width:104px;height:130px;cursor:pointer;font:inherit}.ph-pic img{width:104px;height:130px;object-fit:cover;display:block}.ph-none{display:grid;place-items:center;min-height:100px;height:100%;font-size:13px;color:var(--color-fg-muted)}
-.ph-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ph-stats div{background:var(--color-bg);border-radius:8px;padding:6px 2px;text-align:center;min-width:0}.ph-stats b{display:block;font-size:17px;font-weight:600;line-height:1.3}.ph-stats span{font-size:12px;color:var(--color-fg-muted)}.ph-stats .ph-good b{color:var(--color-ok)}.ph-stats .ph-bad b{color:var(--color-bad)}
-.ph-sum{display:flex;flex-wrap:wrap;justify-content:center}.ph-sum div{flex:0 1 98px;padding:6px}
-.ph-colors{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ph-colors span{border:1px solid var(--color-border-line);border-radius:20px;padding:2px 10px;font-size:13px}.ph-colors b{font-weight:500}.ph-colors i{font-style:normal;color:var(--color-fg-muted)}.ph-colors .ph-out{border-color:var(--color-bad)}.ph-colors .ph-out i{color:var(--color-bad)}
-#ph-more{justify-self:center;min-width:200px}
-#ph-full{position:fixed;inset:0;z-index:9;background:rgba(15,20,32,.72);overflow:auto;padding:12px;display:block;padding-top:calc(12px + env(safe-area-inset-top))}.ph-sheet{background:var(--color-panel);border-radius:16px;max-width:560px;margin:auto;padding:16px;display:grid;gap:12px;justify-items:center}.ph-sheet>.ms-scroll{width:100%}.ph-sheet>img{width:100%;max-height:62vh;object-fit:contain;background:#eceae3;border-radius:12px}.ph-sheet>.btn2{justify-self:stretch}
-</style></head><body>
-<div id="login" hidden><form id="form"><h1>SENSE ALL IN</h1><label>اسم المستخدم<input id="user" autocomplete="username" autocapitalize="none" required></label><label>الباسوورد<input id="pass" type="password" autocomplete="current-password" required></label><p id="msg" role="alert"></p><button id="go">دخول</button><div class="inst" hidden><button type="button" class="btn2 do-inst" hidden>ثبّت التطبيق على الموبايل</button><span class="ios" hidden>على الآيفون: افتح اللينك في Safari، دوس زرار المشاركة، واختار Add to Home Screen.</span><span class="droid" hidden>على الأندرويد: من التلات نقط في المتصفح، اختار Install app أو Add to Home screen.</span></div></form></div>
+<style>@font-face{font-family:Cairo;src:url(cairo-ar.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(cairo-la.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--navy:#14233f;--navy2:#22365d;--gold:#b8912f;--gold2:#e0b650;--goldtxt:#7d5d10;--soft:#f3e7c6;--bg:#f5f0e5;--card:#fffdf8;--line:#e6dcc4;--ink:#1b2233;--mute:#676b76;--good:#1f6b33;--goodbg:#d9eedc;--mid:#7a5200;--midbg:#fbebbf;--bad:#a82a1c;--badbg:#f8d6cf;--r:14px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;direction:rtl;text-align:center;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}.mute{color:var(--mute);font-size:13px}
+.btn2{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+/* دخول */
+#login{min-height:100vh;display:grid;place-items:center;background:var(--navy);padding:16px}
+#login form{background:var(--card);border-radius:18px;padding:28px 24px;width:min(360px,100%);display:grid;gap:14px}
+#login label{display:grid;gap:6px;font-size:14px;color:var(--mute)}#login input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;direction:ltr;background:#fff;color:var(--ink)}
+#go{font-weight:700;padding:13px;border:0;border-radius:10px;background:var(--gold);color:#14233f}#go:disabled{opacity:.6}#msg{color:var(--bad);font-size:14px;min-height:22px}
+.inst{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:14px}
+.logo{font-weight:800;letter-spacing:5px;font-size:26px;direction:ltr;line-height:1.2}.logo i{font-style:normal;color:var(--gold2)}.logo small{display:block;font-size:11px;letter-spacing:4px;font-weight:500;opacity:.75}
+#wait{padding:80px 16px;color:var(--mute)}
+/* الهيكل */
+#app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+#side{background:var(--navy);color:#e9edf5;position:fixed;inset-block:0;right:0;width:min(290px,84vw);z-index:20;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+#side.on{transform:none;visibility:visible}#shade{position:fixed;inset:0;background:rgba(10,16,30,.55);z-index:19}
+#side .logo{padding:6px 0 12px;border-bottom:1px solid rgba(224,182,80,.4);margin-bottom:8px}
+.g>button{width:100%;background:none;border:0;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;padding:11px 8px 5px;text-align:right}
+.g>button .ar{margin-inline-start:auto;color:var(--gold2);transition:transform .15s;font-size:12px}.g>button[aria-expanded=false] .ar{transform:rotate(90deg)}
+.g .in{display:grid;margin-inline-start:17px;border-inline-start:2px solid rgba(224,182,80,.28);padding-inline-start:6px}
+.g .in button{background:none;border:0;color:#c8d0df;text-align:right;padding:8px 12px;border-radius:9px;display:flex;align-items:center;gap:8px;font-size:14.5px}
+.g .in button[aria-current=page]{background:var(--gold2);color:#14233f;font-weight:700}.g .in button:hover:not([aria-current=page]){background:rgba(255,255,255,.08)}
+.bdg{background:#c0392b;color:#fff;border-radius:20px;font-size:12px;font-weight:700;padding:0 8px;margin-inline-start:auto;line-height:20px;direction:ltr}
+#foot{margin-top:auto;padding-top:14px;display:grid;gap:8px;font-size:13px;color:#c8d0df}#foot button{background:none;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px;color:#fff}
+#main{min-width:0;display:flex;flex-direction:column}
+#top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:3px solid var(--gold);padding:8px 12px;display:grid;gap:8px}
+#top .row{display:flex;align-items:center;gap:8px}#top h1{font-size:18px;font-weight:800;color:var(--navy);line-height:1.3}#top .ttl{flex:1;min-width:0}
+.ic{border:1px solid var(--line);background:#fff;border-radius:11px;min-width:42px;height:42px;font-size:18px;position:relative;display:grid;place-items:center;padding:0 10px}
+#menu{background:var(--navy);color:#fff;border:0;display:flex;gap:7px;font-size:14px;font-weight:700;align-items:center}
+#dot{position:absolute;top:-3px;left:-3px;width:11px;height:11px;border-radius:50%;background:#c0392b}
+#flt{padding:12px 12px 0;display:grid;gap:8px}#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:1 0 auto;background:none;border:0;padding:7px 12px;white-space:nowrap;font-size:14px}.seg button+button{border-inline-start:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+select,.fld{border:1px solid var(--line);border-radius:11px;background-color:#fff;padding:7px 10px;min-height:38px;max-width:100%}input.fld{font-size:16px;text-align:center}
+@media(max-width:700px){#per{width:100%}#per button{padding:8px 5px;font-size:13.5px}#branch{flex:1}.tw .p{font-size:13px}}.wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#page{padding:14px 12px 40px;display:grid;gap:14px;align-content:start;min-width:0;max-width:1500px;width:100%;margin:0 auto}#page>*{min-width:0}
+/* كروت */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px;min-width:0}.card>*{min-width:0}
+.card h2{font-size:17px;font-weight:800;color:var(--navy);line-height:1.4}.hd{display:grid;gap:2px}
+details.why{font-size:13px;color:var(--mute)}details.why summary{cursor:pointer;color:var(--goldtxt);font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);padding:10px 8px}.k span{display:block;font-size:13px;color:var(--mute);line-height:1.5}.k b{display:block;font-size:23px;font-weight:800;color:var(--navy);line-height:1.4}.k b.g{color:var(--good)}.k b.r{color:var(--bad)}
+.hero{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px 14px;display:grid;gap:12px}.hero .big{font-size:clamp(34px,10vw,50px);font-weight:800;color:var(--gold2);line-height:1.2}.hero .fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.hero .fs span{display:block;font-size:13px;color:#c3cbda}.hero .fs b{font-size:20px;font-weight:700}
+.bar{position:relative;height:12px;border-radius:6px;background:#33466d}.bar i{position:absolute;inset-block:0;right:0;border-radius:6px;background:var(--gold2)}.bar u{position:absolute;inset-block:-4px;width:2px;background:#fff}
+/* جداول */
+.tb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.tb .fld{flex:1 1 170px;max-width:300px;min-width:0}.tb button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 13px;font-size:14px}
+.tw{overflow:auto;max-height:min(74vh,720px);border:1px solid var(--line);border-radius:12px;background:var(--card);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;position:relative}
+.tw table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.tw th,.tw td{padding:8px 9px;white-space:nowrap;text-align:center;border-bottom:1px solid var(--line);background:var(--rb,var(--card));vertical-align:middle}
+.tw thead th{position:-webkit-sticky;position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;padding:0;border-bottom:2px solid var(--gold2);font-weight:600}
+.tw thead button{background:none;border:0;color:inherit;font-weight:600;font-size:13.5px;width:100%;min-height:46px;padding:6px 9px;line-height:1.35;white-space:normal;min-width:74px}
+.tw thead button::after{content:" ↕";opacity:.45;font-size:12px}.tw th[aria-sort=descending] button::after{content:" ▼";opacity:1;color:var(--gold2)}.tw th[aria-sort=ascending] button::after{content:" ▲";opacity:1;color:var(--gold2)}.tw th[aria-sort] button{color:var(--gold2)}
+.tw tbody tr:nth-child(even){--rb:#f8f2e3}.tw tbody tr.we{--rb:#f3e7c6}.tw tbody tr.tap{cursor:pointer}.tw tbody tr.tap:hover{--rb:#efe2bd}
+.tw .p{position:-webkit-sticky;position:sticky;z-index:2;white-space:normal;overflow-wrap:break-word;line-height:1.35;font-weight:700;color:var(--navy)}.tw thead .p{z-index:4;color:#fff}.tw .p.z{border-inline-end:2px solid var(--gold2)}
+.tw tfoot td{position:-webkit-sticky;position:sticky;bottom:0;z-index:3;background:var(--soft);font-weight:800;color:var(--navy);border-top:2px solid var(--gold);border-bottom:0}.tw tfoot .p{z-index:4}
+.c{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:700;direction:ltr;unicode-bidi:isolate}.c.g{background:var(--goodbg);color:var(--good)}.c.y{background:var(--midbg);color:var(--mid)}.c.r{background:var(--badbg);color:var(--bad)}
+.mb{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:3px;min-width:64px;position:relative}.mb i{position:absolute;inset-block:0;right:0;border-radius:3px;background:var(--gold)}
+.none{padding:26px 10px;color:var(--mute)}
+/* توب 3 */
+.pod{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:8px;align-items:end}.pod button{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--m);border-radius:var(--r);padding:12px 6px;display:grid;gap:3px;justify-items:center;min-width:0}
+.pod .md{width:40px;height:40px;border-radius:50%;background:var(--m);color:#14233f;font-weight:800;font-size:20px;display:grid;place-items:center}.pod .w1{padding:20px 6px;background:var(--navy);color:#fff;border-color:var(--navy)}.pod .w1 .md{width:54px;height:54px;font-size:26px}
+.pod .nm{font-weight:800;line-height:1.3;overflow-wrap:anywhere}.pod .v{font-size:clamp(18px,5.6vw,28px);font-weight:800;color:var(--goldtxt);line-height:1.3}.pod .w1 .v{color:var(--gold2)}.pod small{font-size:12.5px;color:var(--mute);line-height:1.5}.pod .w1 small{color:#c8d0df}
+/* تنبيهات */
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}.al button{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid #c0392b;border-radius:12px;padding:10px;display:grid;gap:6px;justify-items:center}.al h3{font-size:16px;color:var(--navy)}
+/* رسم */
+.ch svg{display:block;width:100%;direction:ltr}.ch text{font:12px Cairo,sans-serif;fill:var(--mute)}.key{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute)}.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:5px}
+.tip{min-height:24px;font-weight:700;color:var(--navy);font-size:14px}
+.heat td{min-width:44px;padding:6px 3px;border:1px solid var(--card)}.hb{display:grid;gap:7px}.hb button{background:none;border:0;display:grid;grid-template-columns:84px 1fr 74px;gap:8px;align-items:center;padding:2px 0}.hb .t{height:20px;border-radius:6px;background:#ece3cd;position:relative;overflow:hidden}.hb .t i{position:absolute;inset-block:0;right:0;background:var(--gold);border-radius:6px}.hb b{font-weight:700}
+/* موديلات */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}.mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:start}
+.pic{border:0;padding:0;border-radius:10px;overflow:hidden;width:112px;height:136px;background:#e9e1cd;display:block;font-size:12px;color:var(--mute)}.pic img,.mini img{width:100%;height:100%;object-fit:cover;display:block}.pic.ld,.mini.ld{background:linear-gradient(100deg,#e9e1cd 35%,#f6f1e4 50%,#e9e1cd 65%) 0 0/300% 100%;animation:sh 1.2s linear infinite}@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}@media(prefers-reduced-motion:reduce){.pic.ld,.mini.ld{animation:none}#side{transition:none}}
+.mini{width:46px;height:56px;border-radius:7px;overflow:hidden;background:#e9e1cd;display:block;margin:0 auto 3px}
+.mc h3{font-size:16px;font-weight:800;color:var(--navy);line-height:1.35}.mc .i{display:grid;gap:3px}.tg{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.tg span{background:var(--soft);border-radius:20px;padding:0 9px;font-size:12.5px}
+.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.st div{background:#f6efdd;border-radius:9px;padding:5px 2px;min-width:0}.st b{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:var(--navy)}.st span{display:block;font-size:12px;color:var(--mute);line-height:1.35}.st .g{background:var(--goodbg)}.st .g b{color:var(--good)}.st .r{background:var(--badbg)}.st .r b{color:var(--bad)}.st .y{background:var(--midbg)}.st .y b{color:var(--mid)}
+.cl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.cl span{border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-size:13px;display:inline-flex;gap:5px;align-items:center;background:#fff}.cl .o{border-color:#d98b7e;color:var(--bad)}.sw{width:12px;height:12px;border-radius:50%;border:1px solid #b9b09a;display:inline-block;flex:none}
+/* شاشة التفاصيل */
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(10,16,30,.7);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 20px}.sh{background:var(--bg);border-radius:18px;max-width:720px;margin:auto;padding:14px;display:grid;gap:12px;min-width:0}.sh>*{min-width:0}.sh .x{position:sticky;top:0;z-index:6;justify-self:stretch}.sh h2{color:var(--navy);font-size:20px;font-weight:800}.sh .full{width:100%;max-height:60vh;object-fit:contain;background:#e9e1cd;border-radius:12px}
+/* إشعارات */
+.nt input,.nt textarea,.nt select{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}.nt article{border-bottom:1px solid var(--line);padding:10px 0}.nt article:last-child{border:0}.nt article b{display:block}.nt small{color:var(--mute)}.nt p{white-space:pre-wrap}#note{display:grid;gap:14px;max-width:640px;margin:0 auto;width:100%}
+@media(min-width:1000px){#app{grid-template-columns:262px minmax(0,1fr)}#side{position:sticky;top:0;height:100vh;width:auto;transform:none;visibility:visible;z-index:5}#menu,#shade{display:none!important}#page{padding:18px 22px 50px}#top{padding:12px 22px}#flt{padding:16px 22px 0}#top h1{font-size:22px}}
+@media print{#side,#top .ic,#flt,.tb,#shade{display:none!important}#app{display:block}.tw{max-height:none;overflow:visible}body{background:#fff}}
+</style></head><body><div id="login" hidden><form id="form"><div class="logo" style="color:#14233f">SENS<i>E</i><small>ALL IN</small></div><label>اسم المستخدم<input id="user" autocomplete="username" autocapitalize="none" required></label><label>الباسوورد<input id="pass" type="password" autocomplete="current-password" required></label><p id="msg" role="alert"></p><button id="go">دخول</button><div class="inst" hidden><button type="button" class="btn2 do-inst" hidden>ثبّت التطبيق على الموبايل</button><span class="ios" hidden>على الآيفون: افتح اللينك في Safari، دوس زرار المشاركة، واختار Add to Home Screen.</span><span class="droid" hidden>على الأندرويد: من التلات نقط في المتصفح، اختار Install app أو Add to Home screen.</span></div></form></div>
 <div id="wait">بيحمّل الأرقام…</div>
-<div id="note" hidden style="padding:16px"><div class="ms-bar"><h2>الإشعارات</h2><button id="back" type="button" class="btn2">رجوع للأرقام</button></div>
-<div class="box"><span id="p-state"></span><button id="p-on" type="button" class="btn2" hidden>فعّل الإشعارات</button></div>
-<form class="box" id="send" data-admin><h2>ابعت إشعار</h2><input id="n-title" maxlength="80" placeholder="العنوان" aria-label="العنوان" required><textarea id="n-body" maxlength="400" rows="3" placeholder="الرسالة" aria-label="الرسالة"></textarea><select id="n-to" aria-label="إلى"><option value="all">الكل</option><option value="managers">الإدارة بس</option><option value="branch:عرابي">فرع عرابي</option><option value="branch:فيصل">فرع فيصل</option><option value="branch:العبور">فرع العبور</option><option value="branch:الخصوص">فرع الخصوص</option><option value="branch:عين شمس">فرع عين شمس</option><option value="branch:دار السلام">فرع دار السلام</option><option value="branch:ناهيا">فرع ناهيا</option><option value="branch:مكرم">فرع مكرم</option><option value="branch:لبنان">فرع لبنان</option><option value="branch:أكتوبر">فرع أكتوبر</option><option value="branch:الهرم">فرع الهرم</option><option value="branch:العشرين">فرع العشرين</option><option value="user">شخص معين</option></select><input id="n-user" placeholder="اسم المستخدم" aria-label="اسم المستخدم" hidden><button class="btn2">ابعت</button><span id="n-msg" role="status"></span></form>
-<div class="box" id="list"></div></div>
-<div id="app" hidden><div id="bar"><div><button id="bell" type="button">🔔 الإشعارات<i id="dot" hidden></i></button><button id="ref" type="button">تحديث</button></div><div><span id="who"></span><button id="out" type="button">خروج</button></div></div>
-<style>
-.ms{--gold:#b8912f;--navy:#14233f;direction:rtl;text-align:right;color:var(--color-fg);font-size:var(--cds-font-size-body);line-height:1.6;display:grid;gap:var(--cds-gap-lg);font-variant-numeric:tabular-nums}
-.ms *{box-sizing:border-box}
-.ms [hidden]{display:none!important}
-.ms h1,.ms h2,.ms p{margin:0}
-.ms h1{font-size:var(--cds-font-size-title);font-weight:600}
-.ms h2{font-size:var(--cds-font-size-heading);font-weight:600;line-height:1.4}
-.ms-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
-.ms-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:center;justify-content:space-between}
-.ms-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line)}
-.ms-tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--color-fg-muted);font:inherit;padding:8px 12px;white-space:nowrap;cursor:pointer}
-.ms-tab[aria-selected=true]{color:var(--color-fg);border-color:var(--gold);font-weight:600}
-.ms-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;background:var(--color-panel)}
-.ms-seg button{background:none;border:0;color:inherit;font:inherit;padding:6px 12px;cursor:pointer}
-.ms-seg button[aria-pressed=true]{background:var(--navy);color:#fff}
-.ms button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.ms-page{display:grid;gap:var(--cds-gap-lg);min-width:0}
-.ms-page>*{min-width:0}
-.ms-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-md);min-width:0}
-.ms-hero{background:var(--navy);color:#fff;border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-md)}
-.ms-hero .ms-sub{color:#c3cbda}
-.ms-herorow{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:end}
-.ms-big{font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:600;color:#f0cf7a}
-.ms-herorow .ms-num{display:block;direction:ltr;text-align:right}
-.ms-mid{font-size:22px;font-weight:600;line-height:1.3}
-.ms-track{position:relative;height:14px;border-radius:7px;background:#2c3d5e}
-.ms-fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:7px;background:#e0b650}
-.ms-now{position:absolute;inset-block:-5px;width:2px;background:#fff}
-.ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
-.ms-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
-.ms-kpi b{display:block;font-size:24px;line-height:1.35;font-weight:600}
-.ms-good{color:var(--color-ok)}.ms-badc{color:var(--color-bad)}.ms-warnc{color:var(--color-warn)}
-.ms-scroll{overflow-x:auto}
-.ms-t{border-collapse:collapse;width:100%;font-size:14px}
-.ms-t th{font-weight:500;color:var(--color-fg-muted);text-align:right;padding:6px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.ms-t th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
-.ms-t th[aria-sort=descending] button::after{content:" ▾"}.ms-t th[aria-sort=ascending] button::after{content:" ▴"}
-.ms-t td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.ms-t tbody tr:last-child td{border-bottom:0}
-.ms-t td:first-child,.ms-t th:first-child{position:sticky;right:0;background:var(--color-panel);font-weight:500}
-.ms-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.ms-mini{display:block;position:relative;height:5px;border-radius:3px;background:var(--color-border-line);margin-top:4px;min-width:70px}
-.ms-mini i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:3px;background:var(--gold)}
-.ms-alerts{list-style:none;margin:0;padding:0;display:grid}
-.ms-alerts li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border-line)}
-.ms-alerts li:last-child{border:0}
-.ms-alerts span{display:block}
-.ms-chart{position:relative;min-height:260px;direction:ltr}
-.ms-chart svg{display:block}
-.ms-chart text{fill:var(--cds-text-secondary);font-size:12px;font-family:inherit}
-.ms-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:13px;direction:rtl;text-align:right;white-space:nowrap;z-index:3}
-.ms-key{display:flex;gap:16px;flex-wrap:wrap}
-.ms-key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:6px;background:var(--gold)}
-.ms-key i.ly{height:0;border-top:2px dashed var(--color-fg-muted);background:none;vertical-align:middle;border-radius:0}
-.ms-heat{border-collapse:separate;border-spacing:2px;width:100%;font-size:12px}
-.ms-heat th{font-weight:500;color:var(--color-fg-muted);padding:2px 4px;white-space:nowrap;text-align:center}
-.ms-heat th:first-child{text-align:right;position:sticky;right:0;background:var(--color-panel)}
-.ms-heat td{height:30px;min-width:34px;text-align:center;border-radius:4px;position:relative}
-/* كل الكلام والأرقام في النص */
-.ms,.ms h1,.ms h2,.ms-t th,.ms-t td,.ms-kpi,.ms-hero,.ms-card,.ms-herorow .ms-num,.ms-heat th,.ms-heat th:first-child{text-align:center}
-.ms-herorow,.ms-key{justify-content:center}.ms-bar{justify-content:center}.ms-tabs{justify-content:safe center}
-.ms-t{width:100%}@media(max-width:640px){.ms-t td:first-child,.ms-t th:first-child{white-space:normal;min-width:92px;max-width:36vw;overflow-wrap:break-word;line-height:1.35}}
-.ms-mini{margin-inline:auto}.ms-alerts li{grid-template-columns:1fr;gap:2px;justify-items:center}
-@media print{.ms-tabs,.ms-seg,.ms select{display:none}.ms-page+.ms-page{break-before:page}}
-</style>
-<div class="ms" lang="ar">
-  <div class="ms-bar">
-    <div><h1 id="title">SENSE ALL IN</h1>
-      <p class="ms-sub">من <span data-draw="from" data-source="span" data-field="from" data-row="0">—</span> لحد <span data-draw="to" data-source="span" data-field="to" data-row="0">—</span> · آخر سحب من السيستم <span class="ms-num" data-draw="upd" data-source="status" data-field="value" data-where="key=live_updated">—</span></p></div>
-    <div class="ms-bar">
-      <div class="ms-seg" role="group" aria-label="الفترة">
-        <button type="button" data-period="day" aria-pressed="false">آخر يوم</button><button type="button" data-period="7d" aria-pressed="false">7 أيام</button><button type="button" data-period="mtd" aria-pressed="true">الشهر</button><button type="button" data-period="lm" aria-pressed="false">الشهر اللي فات</button>
-      </div>
-      <select class="dash-select" id="branch" aria-label="الفرع"><option value="">كل الفروع</option><option>عرابي</option><option>فيصل</option><option>العبور</option><option>الخصوص</option><option>عين شمس</option><option>دار السلام</option><option>ناهيا</option><option>مكرم</option><option>لبنان</option><option>أكتوبر</option><option>الهرم</option><option>العشرين</option></select>
-    </div>
+<div id="app" hidden>
+  <aside id="side" aria-label="القايمة"><div class="logo">SENS<i>E</i><small>ALL IN</small></div><nav id="nav"></nav><div id="foot"><span>👤 <span id="who"></span></span><span>آخر سحب <span class="n" id="upd">—</span></span><button id="out" type="button">خروج</button></div></aside>
+  <div id="shade" hidden></div>
+  <div id="main">
+    <header id="top"><div class="row"><button id="menu" class="ic" type="button" aria-expanded="false" aria-controls="side"><span>☰</span><span>القايمة</span></button><div class="ttl"><h1 id="title"></h1><span class="mute" id="sub"></span></div><button id="ref" class="ic" type="button" aria-label="تحديث الأرقام">⟳</button><button id="bell" class="ic" type="button" aria-label="الإشعارات">🔔<i id="dot" hidden></i></button></div></header>
+    <div id="flt"><div id="ctl"><div class="seg" id="per" role="group" aria-label="الفترة"><button type="button" data-p="day">النهارده</button><button type="button" data-p="yest">امبارح</button><button type="button" data-p="7d">7 أيام</button><button type="button" data-p="mtd">الشهر</button><button type="button" data-p="lm">اللي فات</button><button type="button" data-p="custom">فترة</button></div><select id="branch" aria-label="الفرع"><option value="">كل الفروع</option><option>عرابي</option><option>فيصل</option><option>العبور</option><option>الخصوص</option><option>عين شمس</option><option>دار السلام</option><option>ناهيا</option><option>مكرم</option><option>لبنان</option><option>أكتوبر</option><option>الهرم</option><option>العشرين</option></select></div>
+      <div id="cus" class="wrap" hidden><label>من <input class="fld" type="date" id="c-from"></label><label>لحد <input class="fld" type="date" id="c-to"></label></div></div>
+    <div id="page"></div>
+    <div id="note" class="nt" hidden style="padding:14px 12px 40px"><div class="card"><span id="p-state"></span><button id="p-on" type="button" class="btn2" hidden>فعّل الإشعارات</button></div>
+      <form class="card" id="send" data-admin><h2>ابعت إشعار</h2><input id="n-title" maxlength="80" placeholder="العنوان" aria-label="العنوان" required><textarea id="n-body" maxlength="400" rows="3" placeholder="الرسالة" aria-label="الرسالة"></textarea><select id="n-to" aria-label="إلى"><option value="all">الكل</option><option value="managers">الإدارة بس</option><option value="branch:عرابي">فرع عرابي</option><option value="branch:فيصل">فرع فيصل</option><option value="branch:العبور">فرع العبور</option><option value="branch:الخصوص">فرع الخصوص</option><option value="branch:عين شمس">فرع عين شمس</option><option value="branch:دار السلام">فرع دار السلام</option><option value="branch:ناهيا">فرع ناهيا</option><option value="branch:مكرم">فرع مكرم</option><option value="branch:لبنان">فرع لبنان</option><option value="branch:أكتوبر">فرع أكتوبر</option><option value="branch:الهرم">فرع الهرم</option><option value="branch:العشرين">فرع العشرين</option><option value="user">شخص معين</option></select><input id="n-user" placeholder="اسم المستخدم" aria-label="اسم المستخدم" hidden><button class="btn2">ابعت</button><span id="n-msg" role="status"></span></form>
+      <div class="card" id="list"></div></div>
   </div>
-  <div class="ms-tabs" role="tablist">
-    <button type="button" class="ms-tab" role="tab" data-tab="overview" aria-selected="true">الملخص</button><button type="button" class="ms-tab" role="tab" data-tab="branches" aria-selected="false">الفروع</button><button type="button" class="ms-tab" role="tab" data-tab="target" aria-selected="false">التارجت</button><button type="button" class="ms-tab" role="tab" data-tab="staff" aria-selected="false">البياعين</button><button type="button" class="ms-tab" role="tab" data-tab="hours" aria-selected="false">ساعات الذروة</button><button type="button" class="ms-tab" role="tab" data-tab="cats" aria-selected="false">الكاتيجوري والستوك</button><button type="button" class="ms-tab" role="tab" data-tab="photos" aria-selected="false">الموديلات بالصور</button><button type="button" class="ms-tab" role="tab" data-tab="models" aria-selected="false">الموديلات والتحويلات</button><button type="button" class="ms-tab" role="tab" data-tab="sizes" aria-selected="false">المقاسات وستور</button>
-  </div>
-  <p class="ms-sub" id="running" hidden>آخر يوم لسه شغال (اليوم بيقفل 6 الصبح)، فالمقارنة بالسنة اللي فاتت ممكن تزيد شوية لما يقفل.</p>
-
-  <section class="ms-page" id="overview">
-    <div class="ms-hero" id="hero" data-embeddable>
-      <p>حققنا <b class="ms-num" data-draw="tpct" data-source="tnow" data-field="pct" data-row="0">—</b> من تارجت الشهر بعد ما عدى <b class="ms-num" data-draw="tel" data-source="tnow" data-field="elapsed_pct" data-row="0">—</b> من أيامه. متوسط آخر 7 أيام <b data-draw="trw" data-source="tnow" data-field="trend">—</b> عن الـ 7 اللي قبلهم.</p>
-      <div class="ms-herorow">
-        <div><span class="ms-sub">صافي الشهر لحد دلوقتي</span><div class="ms-big ms-num" data-draw="tnet" data-source="tnow" data-field="net" data-row="0">—</div></div>
-        <div><span class="ms-sub">التارجت</span><div class="ms-mid ms-num" data-draw="ttar" data-source="tnow" data-field="target" data-row="0">—</div></div>
-        <div><span class="ms-sub">المطلوب في اليوم</span><div class="ms-mid ms-num" data-draw="tneed" data-source="tnow" data-field="need" data-row="0">—</div></div>
-        <div><span class="ms-sub">متوسط آخر 7 أيام</span><div class="ms-mid ms-num" data-draw="tavg" data-source="tnow" data-field="avg7" data-row="0">—</div></div>
-        <div><span class="ms-sub">متوقع نقفل على</span><div class="ms-mid ms-num" data-draw="tfc" data-source="tnow" data-field="forecast_pct" data-row="0">—</div></div>
-      </div>
-      <div class="ms-track" data-draw="track" data-source="tnow"></div>
-      <p class="ms-sub">الخط الأبيض هو المفروض نكون فين النهارده. التوقع = المحقق + متوسط آخر 7 أيام × الأيام الباقية.</p>
-    </div>
-    <div class="ms-kpis" id="kpis">
-      <div class="ms-kpi"><span class="ms-sub">صافي الفترة</span><b class="ms-num" data-draw="k-net" data-source="total" data-field="net" data-row="0">—</b><span class="ms-sub">بعد المرتجع</span></div>
-      <div class="ms-kpi"><span class="ms-sub">النمو عن السنة اللي فاتت</span><b class="ms-num" data-draw="k-growth" data-source="total" data-field="growth" data-row="0">—</b><span class="ms-sub">للفروع اللي كانت شغالة وقتها</span></div>
-      <div class="ms-kpi"><span class="ms-sub">نسبة المرتجع</span><b class="ms-num" data-draw="k-ret" data-source="total" data-field="ret" data-row="0">—</b><span class="ms-sub">كانت <span class="ms-num" data-draw="k-retly" data-source="total" data-field="ret_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
-      <div class="ms-kpi" data-cost><span class="ms-sub">هامش الربح</span><b class="ms-num" data-draw="k-mar" data-source="total" data-field="margin" data-row="0">—</b><span class="ms-sub">كان <span class="ms-num" data-draw="k-marly" data-source="total" data-field="margin_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
-      <div class="ms-kpi"><span class="ms-sub">الخصم من سعر القايمة</span><b class="ms-num" data-draw="k-disc" data-source="total" data-field="disc" data-row="0">—</b><span class="ms-sub">كان <span class="ms-num" data-draw="k-discly" data-source="total" data-field="disc_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
-      <div class="ms-kpi"><span class="ms-sub">متوسط الفاتورة</span><b class="ms-num" data-draw="k-atv" data-source="total" data-field="atv" data-row="0">—</b><span class="ms-sub"><span class="ms-num" data-draw="k-inv" data-source="total" data-field="invoices" data-row="0">—</span> فاتورة</span></div>
-    </div>
-    <div class="ms-card" id="alerts-card" data-embeddable>
-      <div><h2 id="alerts-h">محتاج تدخل منك</h2><p class="ms-sub">عن الشهر الحالي. الفرع بيظهر لو: متوقع يقفل تحت 85% من التارجت، أو نازل أكتر من 15% عن السنة اللي فاتت، أو مرتجعه فوق 30%، أو آخر 7 أيام نزلوا أكتر من 25%.</p></div>
-      <ul class="ms-alerts" data-draw="alerts" data-source="alerts"></ul>
-    </div>
-    <div class="ms-card" id="daily-card" data-embeddable>
-      <div><h2 id="daily-h">صافي المبيعات يوم بيوم</h2><div class="ms-key ms-sub"><span><i></i>السنة دي</span><span><i class="ly"></i>نفس اليوم السنة اللي فاتت</span></div></div>
-      <div class="ms-chart" data-draw="daily" data-source="daily"></div>
-    </div>
-  </section>
-
-  <section class="ms-page" id="branches" hidden>
-    <div class="ms-card"><div><h2 id="br-h">أداء الفروع في الفترة المختارة</h2><p class="ms-sub">دوس على عنوان أي عمود للترتيب. قطع/فاتورة محسوبة على القطع الصافية بعد المرتجع.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="branches" data-source="branches" data-row-key="branch"><thead><tr><th data-field="branch">الفرع</th><th data-field="net" aria-sort="descending"><button type="button">الصافي</button></th><th data-field="share"><button type="button">النسبة</button></th><th data-field="ly"><button type="button">السنة اللي فاتت</button></th><th data-field="growth"><button type="button">النمو</button></th><th data-field="ret"><button type="button">المرتجع</button></th><th data-field="ret_ly"><button type="button">المرتجع السنة اللي فاتت</button></th><th data-cost data-field="margin"><button type="button">الهامش</button></th><th data-field="disc"><button type="button">الخصم</button></th><th data-field="invoices"><button type="button">الفواتير</button></th><th data-field="atv"><button type="button">متوسط الفاتورة</button></th><th data-field="upt"><button type="button">قطع/فاتورة</button></th></tr></thead><tbody data-draw="t-branches"></tbody></table></div></div>
-  </section>
-
-  <section class="ms-page" id="target" hidden>
-    <div class="ms-card"><div><h2 id="tg-h">تارجت الشهر لكل فرع</h2><p class="ms-sub">التارجت من شيت Branch Target Tracker. الفرق = المحقق ناقص اللي المفروض يكون اتحقق لحد النهارده.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="tgt" data-source="tgt" data-row-key="branch"><thead><tr><th data-field="branch">الفرع</th><th data-field="target"><button type="button">التارجت</button></th><th data-field="net"><button type="button">المحقق</button></th><th data-field="pct" aria-sort="descending"><button type="button">التحقيق</button></th><th data-field="gap"><button type="button">الفرق</button></th><th data-field="need"><button type="button">المطلوب/يوم</button></th><th data-field="avg7"><button type="button">متوسط آخر 7 أيام</button></th><th data-field="forecast"><button type="button">التوقع</button></th><th data-field="forecast_pct"><button type="button">التوقع %</button></th></tr></thead><tbody data-draw="t-tgt"></tbody></table></div></div>
-  </section>
-
-  <section class="ms-page" id="staff" hidden>
-    <div class="ms-card"><div><h2 id="st-h">ترتيب البياعين في الفترة المختارة</h2><p class="ms-sub">أول 60 بياع. المبيعات محسوبة على الاسم المسجل على الفاتورة دلوقتي.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="staff" data-source="staff" data-row-key="name,branch"><thead><tr><th data-field="name">البياع</th><th data-field="branch">الفرع</th><th data-field="net" aria-sort="descending"><button type="button">الصافي</button></th><th data-field="bshare"><button type="button">من مبيعات الفرع</button></th><th data-field="ret"><button type="button">المرتجع</button></th><th data-field="invoices"><button type="button">الفواتير</button></th><th data-field="atv"><button type="button">متوسط الفاتورة</button></th><th data-field="upt"><button type="button">قطع/فاتورة</button></th><th data-field="disc"><button type="button">الخصم</button></th><th data-field="days"><button type="button">أيام بيع</button></th></tr></thead><tbody data-draw="t-staff"></tbody></table></div></div>
-  </section>
-
-  <section class="ms-page" id="hours" hidden>
-    <div class="ms-card" data-embeddable id="hours-card"><div><h2 id="hr-h">أقوى ساعات البيع لكل فرع</h2><p class="ms-sub">متوسط المبيعات قبل المرتجع في الساعة بالألف جنيه، آخر 7 أيام. اللون الأغمق = أقوى ساعة في نفس الفرع. استخدمها في توزيع الشيفتات والبريك.</p></div>
-      <div class="ms-scroll" data-draw="heat" data-source="hourly_avg"></div></div>
-  </section>
-
-  <section class="ms-page" id="cats" hidden>
-    <div class="ms-card"><div><h2 id="ct-h">الكاتيجوري: اللي بيتباع قدام اللي في الفرع</h2><p class="ms-sub">المبيعات آخر 7 أيام والستوك الحالي في الفروع. الستوك يكفي = الستوك ÷ قطع آخر 7 أيام.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="cats" data-source="cats" data-row-key="group"><thead><tr><th data-field="group">الكاتيجوري</th><th data-field="value" aria-sort="descending"><button type="button">صافي المبيعات</button></th><th data-field="vshare"><button type="button">نسبة المبيعات</button></th><th data-field="qty"><button type="button">قطع</button></th><th data-field="stock"><button type="button">الستوك</button></th><th data-field="sshare"><button type="button">نسبة الستوك</button></th><th data-field="weeks"><button type="button">يكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-cats"></tbody></table></div></div>
-  </section>
-
-  <section class="ms-page" id="photos" hidden>
-    <div class="ms-card"><div><h2>الموديلات بالصور</h2><p class="ms-sub">أكواد 26 و27. دوس على الصورة تشوف الألوان والفروع.</p></div>
-      <div class="ph-ctl"><input id="ph-q" type="search" placeholder="دوّر بكود الموديل" aria-label="دوّر بكود الموديل">
-        <select id="ph-view" class="dash-select" aria-label="العرض"><option value="top">الأكتر بيعًا</option><option value="soon">هيخلص خلال 14 يوم</option><option value="slow">راكد: ما باعش آخر 7 أيام</option><option value="fresh">جديد: أول 14 يوم</option><option value="st">أعلى نسبة مبيع</option><option value="all">كل الموديلات</option></select>
-        <select id="ph-group" class="dash-select" aria-label="الكاتيجوري"><option value="">كل الكاتيجوري</option></select>
-        <div class="ms-seg" role="group" aria-label="الموسم"><button type="button" data-season="" aria-pressed="true">الكل</button><button type="button" data-season="27" aria-pressed="false">27</button><button type="button" data-season="26" aria-pressed="false">26</button></div></div>
-      <div class="ph-stats ph-sum" id="ph-sum"></div><p class="ms-sub" id="ph-say" role="status"></p></div>
-    <div class="ph-list" id="ph-list"></div><button type="button" class="btn2" id="ph-more" hidden>المزيد</button>
-    <p class="ms-sub">"باع من الأول" = من يناير 2025 بعد المرتجع. "يكفي" = الفاضل في الفروع ÷ متوسط بيع اليوم في آخر 7 أيام. اختيار الفترة فوق مش بيأثر على التاب ده.</p>
-  </section>
-<section class="ms-page" id="models" hidden>
-    <div class="ms-card" data-all><div><h2 id="mv-h">تحويلات مقترحة بين الفروع</h2><p class="ms-sub">الموديل باع قطعتين أو أكتر في الفرع آخر 7 أيام وفاضل منه قطعة أو مفيش، وفيه فرع تاني عنده 4 أو أكتر وما باعش منه. راجع المقاسات والألوان قبل التحويل.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="moves" data-source="moves" data-row-key="model,to"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="to">الفرع المحتاج</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="left"><button type="button">فاضل عنده</button></th><th data-field="from">ياخد من</th><th data-field="avail"><button type="button">ستوك الفرع ده</button></th><th data-field="send"><button type="button">حوّل</button></th></tr></thead><tbody data-draw="t-moves"></tbody></table></div></div>
-    <div class="ms-card"><div><h2 id="md-h">أكتر 40 موديل بيع آخر 7 أيام</h2></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="models" data-source="models" data-row-key="model"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="qty" aria-sort="descending"><button type="button">قطع</button></th><th data-field="value"><button type="button">الصافي</button></th><th data-field="stock"><button type="button">ستوك الفروع</button></th><th data-field="weeks"><button type="button">يكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-models"></tbody></table></div></div>
-  </section>
-
-  <section class="ms-page" id="sizes" hidden>
-    <p class="ms-sub" id="sz-wait" hidden>التاب ده مستني أول تشغيل لسحب المقاسات والستور من السيستم . أول ما يشتغل الأرقام هتظهر هنا لوحدها.</p>
-    <p class="ms-sub" id="sz-ok" hidden>آخر سحب للمقاسات والستور <span class="ms-num" data-draw="sz-upd" data-source="nw_status" data-field="value" data-where="key=updated">—</span></p>
-    <div class="ms-card"><div><h2 id="sz-h">مقاسات خلصت في الفرع وهي بتتباع</h2><p class="ms-sub">المقاس اتباع في الفرع آخر 14 يوم وستوكه دلوقتي صفر. أول 200 مقاس حسب البيع. "جاي له" = في تحويل لسه مسودة. ستوك ستور على مستوى الموديل كله، فراجع اللون والمقاس هناك.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="szmiss" data-source="szmiss" data-row-key="key"><thead><tr><th data-field="model">الموديل</th><th data-field="color">اللون</th><th data-field="size">المقاس</th><th data-field="branch">الفرع</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="incoming"><button type="button">جاي له</button></th><th data-field="source">هات من</th><th data-field="main"><button type="button">مخزن سينس</button></th><th data-field="masaken"><button type="button">مساكن الجامعة</button></th><th data-field="donor_qty"><button type="button">أعلى فرع</button></th><th data-field="store"><button type="button">ستور (الموديل)</button></th></tr></thead><tbody data-draw="t-szmiss"></tbody></table></div></div>
-    <div class="ms-card" data-all><div><h2 id="sr-h">الموديلات المطلوبة: سينس قدام ستور</h2><p class="ms-sub">مبيعات آخر 14 يوم لكل الفروع. ستور = Store + مساكن الجامعة (ستور)، على مستوى الموديل من غير لون أو مقاس. "—" يعني مفيش ستوك بكود الموديل ده في المخزنين دول.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="szstore" data-source="szstore" data-row-key="key"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="branches"><button type="button">ستوك الفروع</button></th><th data-field="main"><button type="button">مخزن سينس</button></th><th data-field="masaken"><button type="button">مساكن الجامعة</button></th><th data-field="store"><button type="button">ستور</button></th><th data-field="weeks"><button type="button">الفروع تكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-szstore"></tbody></table></div></div>
-    <div class="ms-card"><div><h2 id="tr-h">تحويلات معلقة (مسودات)</h2><p class="ms-sub">تحويلات آخر 30 يوم اللي لسه ما اتأكدتش على السيستم، الأقدم الأول.</p></div>
-      <div class="ms-scroll"><table class="ms-t" data-table="szdraft" data-source="szdraft" data-row-key="key"><thead><tr><th data-field="name">التحويل</th><th data-field="date">التاريخ</th><th data-field="from">من</th><th data-field="to">إلى</th><th data-field="qty"><button type="button">قطع</button></th><th data-field="age" aria-sort="descending"><button type="button">معلق من (يوم)</button></th></tr></thead><tbody data-draw="t-szdraft"></tbody></table></div></div>
-  </section>
-</div>
 </div>
 <script>window.onerror=function(m,u,l){var w=document.getElementById('wait');if(w&&!w.hidden){w.textContent='التطبيق ما فتحش على الجهاز ده. صوّر الشاشة وابعتها: '+m+' ('+l+') '+navigator.userAgent}}</script><script src="app.js"></script></body></html>
