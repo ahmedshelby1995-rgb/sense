@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8"><title>SENSE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14233f"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SENSE">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>:root{--color-fg:#1a1d24;--color-fg-muted:#666b76;--color-bg:#f5f5f2;--color-panel:#fff;--color-border-line:#e2e2dc;--color-ok:#2e7d32;--color-warn:#a86500;--color-bad:#c0392b;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:22px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:18px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;--cds-chart-grid:#e8e6df;--cds-text-secondary:#666b76;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.14)}
+body{margin:0;background:var(--color-bg);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+#app{padding:16px;max-width:1280px;margin:auto}
+#login{min-height:100vh;display:grid;place-items:center;background:#14233f;direction:rtl;padding:16px;box-sizing:border-box}
+#login form{background:#fff;border-radius:16px;padding:28px 24px;width:min(360px,100%);box-sizing:border-box;display:grid;gap:14px}
+#login h1{margin:0;font-size:24px;color:#14233f}#login label{display:grid;gap:6px;font-size:14px;color:#555}
+#login input{font:inherit;font-size:16px;padding:12px;border:1px solid #d5d5cf;border-radius:10px;width:100%;box-sizing:border-box;direction:ltr}
+#login button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:10px;background:#b8912f;color:#fff;cursor:pointer}#login button:disabled{opacity:.6}
+#login p{margin:0;color:#c0392b;font-size:14px;min-height:20px}
+#bar{display:flex;gap:12px;align-items:center;justify-content:flex-end;direction:rtl;font-size:13px;color:var(--color-fg-muted);margin-bottom:8px}#bar button{font:inherit;background:none;border:1px solid var(--color-border-line);border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--color-fg)}
+.dash-select{font:inherit;padding:7px 10px;border:1px solid var(--color-border-line);border-radius:10px;background-color:var(--color-panel)}
+#wait{direction:rtl;text-align:center;padding:80px 16px;color:var(--color-fg-muted)}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#login form>div.inst{border-top:1px solid #eee;padding-top:14px;display:grid;gap:8px;font-size:14px;color:#444}
+.btn2{font:inherit!important;background:#14233f!important;color:#fff!important;border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
+#bar{justify-content:space-between}#bar>div{display:flex;gap:8px;align-items:center}#bell{position:relative}#dot{position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#c0392b}
+#note{direction:rtl;display:grid;gap:14px;max-width:640px;margin:auto}#note .box{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:16px;display:grid;gap:10px}
+#note h2{margin:0;font-size:18px}#note input,#note textarea,#note select{font:inherit;font-size:16px;padding:10px;border:1px solid #d5d5cf;border-radius:10px;width:100%;box-sizing:border-box;background:#fff;color:inherit}
+#note article{border-bottom:1px solid var(--color-border-line);padding:10px 0}#note article:last-child{border:0}#note article b{display:block}#note small{color:var(--color-fg-muted)}#note p{margin:0;white-space:pre-wrap}
+</style></head><body>
+<div id="login" hidden><form id="form"><h1>SENSE ALL IN</h1><label>اسم المستخدم<input id="user" autocomplete="username" autocapitalize="none" required></label><label>الباسوورد<input id="pass" type="password" autocomplete="current-password" required></label><p id="msg" role="alert"></p><button id="go">دخول</button><div class="inst" hidden><button type="button" class="btn2 do-inst" hidden>ثبّت التطبيق على الموبايل</button><span class="ios" hidden>على الآيفون: افتح اللينك في Safari، دوس زرار المشاركة، واختار Add to Home Screen.</span><span class="droid" hidden>على الأندرويد: من التلات نقط في المتصفح، اختار Install app أو Add to Home screen.</span></div></form></div>
+<div id="wait">بيحمّل الأرقام…</div>
+<div id="note" hidden style="padding:16px"><div class="ms-bar"><h2>الإشعارات</h2><button id="back" type="button" class="btn2">رجوع للأرقام</button></div>
+<div class="box"><span id="p-state"></span><button id="p-on" type="button" class="btn2" hidden>فعّل الإشعارات</button></div>
+<form class="box" id="send" data-admin><h2>ابعت إشعار</h2><input id="n-title" maxlength="80" placeholder="العنوان" aria-label="العنوان" required><textarea id="n-body" maxlength="400" rows="3" placeholder="الرسالة" aria-label="الرسالة"></textarea><select id="n-to" aria-label="إلى"><option value="all">الكل</option><option value="managers">الإدارة بس</option><option value="branch:عرابي">فرع عرابي</option><option value="branch:فيصل">فرع فيصل</option><option value="branch:العبور">فرع العبور</option><option value="branch:الخصوص">فرع الخصوص</option><option value="branch:عين شمس">فرع عين شمس</option><option value="branch:دار السلام">فرع دار السلام</option><option value="branch:ناهيا">فرع ناهيا</option><option value="branch:مكرم">فرع مكرم</option><option value="branch:لبنان">فرع لبنان</option><option value="branch:أكتوبر">فرع أكتوبر</option><option value="branch:الهرم">فرع الهرم</option><option value="branch:العشرين">فرع العشرين</option><option value="user">شخص معين</option></select><input id="n-user" placeholder="اسم المستخدم" aria-label="اسم المستخدم" hidden><button class="btn2">ابعت</button><span id="n-msg" role="status"></span></form>
+<div class="box" id="list"></div></div>
+<div id="app" hidden><div id="bar"><div><button id="bell" type="button">🔔 الإشعارات<i id="dot" hidden></i></button><button id="ref" type="button">تحديث</button></div><div><span id="who"></span><button id="out" type="button">خروج</button></div></div>
+<style>
+.ms{--gold:#b8912f;--navy:#14233f;direction:rtl;text-align:right;color:var(--color-fg);font-size:var(--cds-font-size-body);line-height:1.6;display:grid;gap:var(--cds-gap-lg);font-variant-numeric:tabular-nums}
+.ms *{box-sizing:border-box}
+.ms [hidden]{display:none!important}
+.ms h1,.ms h2,.ms p{margin:0}
+.ms h1{font-size:var(--cds-font-size-title);font-weight:600}
+.ms h2{font-size:var(--cds-font-size-heading);font-weight:600;line-height:1.4}
+.ms-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ms-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:center;justify-content:space-between}
+.ms-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line)}
+.ms-tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--color-fg-muted);font:inherit;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.ms-tab[aria-selected=true]{color:var(--color-fg);border-color:var(--gold);font-weight:600}
+.ms-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;background:var(--color-panel)}
+.ms-seg button{background:none;border:0;color:inherit;font:inherit;padding:6px 12px;cursor:pointer}
+.ms-seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.ms button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.ms-page{display:grid;gap:var(--cds-gap-lg);min-width:0}
+.ms-page>*{min-width:0}
+.ms-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-md);min-width:0}
+.ms-hero{background:var(--navy);color:#fff;border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-md)}
+.ms-hero .ms-sub{color:#c3cbda}
+.ms-herorow{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:end}
+.ms-big{font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:600;color:#f0cf7a}
+.ms-herorow .ms-num{display:block;direction:ltr;text-align:right}
+.ms-mid{font-size:22px;font-weight:600;line-height:1.3}
+.ms-track{position:relative;height:14px;border-radius:7px;background:#2c3d5e}
+.ms-fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:7px;background:#e0b650}
+.ms-now{position:absolute;inset-block:-5px;width:2px;background:#fff}
+.ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.ms-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.ms-kpi b{display:block;font-size:24px;line-height:1.35;font-weight:600}
+.ms-good{color:var(--color-ok)}.ms-badc{color:var(--color-bad)}.ms-warnc{color:var(--color-warn)}
+.ms-scroll{overflow-x:auto}
+.ms-t{border-collapse:collapse;width:100%;font-size:14px}
+.ms-t th{font-weight:500;color:var(--color-fg-muted);text-align:right;padding:6px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.ms-t th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.ms-t th[aria-sort=descending] button::after{content:" ▾"}.ms-t th[aria-sort=ascending] button::after{content:" ▴"}
+.ms-t td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.ms-t tbody tr:last-child td{border-bottom:0}
+.ms-t td:first-child,.ms-t th:first-child{position:sticky;right:0;background:var(--color-panel);font-weight:500}
+.ms-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ms-mini{display:block;position:relative;height:5px;border-radius:3px;background:var(--color-border-line);margin-top:4px;min-width:70px}
+.ms-mini i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:3px;background:var(--gold)}
+.ms-alerts{list-style:none;margin:0;padding:0;display:grid}
+.ms-alerts li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.ms-alerts li:last-child{border:0}
+.ms-alerts span{display:block}
+.ms-chart{position:relative;min-height:260px;direction:ltr}
+.ms-chart svg{display:block}
+.ms-chart text{fill:var(--cds-text-secondary);font-size:12px;font-family:inherit}
+.ms-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:13px;direction:rtl;text-align:right;white-space:nowrap;z-index:3}
+.ms-key{display:flex;gap:16px;flex-wrap:wrap}
+.ms-key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:6px;background:var(--gold)}
+.ms-key i.ly{height:0;border-top:2px dashed var(--color-fg-muted);background:none;vertical-align:middle;border-radius:0}
+.ms-heat{border-collapse:separate;border-spacing:2px;width:100%;font-size:12px}
+.ms-heat th{font-weight:500;color:var(--color-fg-muted);padding:2px 4px;white-space:nowrap;text-align:center}
+.ms-heat th:first-child{text-align:right;position:sticky;right:0;background:var(--color-panel)}
+.ms-heat td{height:30px;min-width:34px;text-align:center;border-radius:4px;position:relative}
+@media print{.ms-tabs,.ms-seg,.ms select{display:none}.ms-page+.ms-page{break-before:page}}
+</style>
+<div class="ms" lang="ar">
+  <div class="ms-bar">
+    <div><h1 id="title">SENSE ALL IN</h1>
+      <p class="ms-sub">من <span data-draw="from" data-source="span" data-field="from" data-row="0">—</span> لحد <span data-draw="to" data-source="span" data-field="to" data-row="0">—</span> · آخر سحب من السيستم <span class="ms-num" data-draw="upd" data-source="status" data-field="value" data-where="key=live_updated">—</span></p></div>
+    <div class="ms-bar">
+      <div class="ms-seg" role="group" aria-label="الفترة">
+        <button type="button" data-period="day" aria-pressed="false">آخر يوم</button><button type="button" data-period="7d" aria-pressed="false">7 أيام</button><button type="button" data-period="mtd" aria-pressed="true">الشهر</button><button type="button" data-period="lm" aria-pressed="false">الشهر اللي فات</button>
+      </div>
+      <select class="dash-select" id="branch" aria-label="الفرع"><option value="">كل الفروع</option><option>عرابي</option><option>فيصل</option><option>العبور</option><option>الخصوص</option><option>عين شمس</option><option>دار السلام</option><option>ناهيا</option><option>مكرم</option><option>لبنان</option><option>أكتوبر</option><option>الهرم</option><option>العشرين</option></select>
+    </div>
+  </div>
+  <div class="ms-tabs" role="tablist">
+    <button type="button" class="ms-tab" role="tab" data-tab="overview" aria-selected="true">الملخص</button><button type="button" class="ms-tab" role="tab" data-tab="branches" aria-selected="false">الفروع</button><button type="button" class="ms-tab" role="tab" data-tab="target" aria-selected="false">التارجت</button><button type="button" class="ms-tab" role="tab" data-tab="staff" aria-selected="false">البياعين</button><button type="button" class="ms-tab" role="tab" data-tab="hours" aria-selected="false">ساعات الذروة</button><button type="button" class="ms-tab" role="tab" data-tab="cats" aria-selected="false">الكاتيجوري والستوك</button><button type="button" class="ms-tab" role="tab" data-tab="models" aria-selected="false">الموديلات والتحويلات</button><button type="button" class="ms-tab" role="tab" data-tab="sizes" aria-selected="false">المقاسات وستور</button>
+  </div>
+  <p class="ms-sub" id="running" hidden>آخر يوم لسه شغال (اليوم بيقفل 6 الصبح)، فالمقارنة بالسنة اللي فاتت ممكن تزيد شوية لما يقفل.</p>
+
+  <section class="ms-page" id="overview">
+    <div class="ms-hero" id="hero" data-embeddable>
+      <p>حققنا <b class="ms-num" data-draw="tpct" data-source="tnow" data-field="pct" data-row="0">—</b> من تارجت الشهر بعد ما عدى <b class="ms-num" data-draw="tel" data-source="tnow" data-field="elapsed_pct" data-row="0">—</b> من أيامه. متوسط آخر 7 أيام <b data-draw="trw" data-source="tnow" data-field="trend">—</b> عن الـ 7 اللي قبلهم.</p>
+      <div class="ms-herorow">
+        <div><span class="ms-sub">صافي الشهر لحد دلوقتي</span><div class="ms-big ms-num" data-draw="tnet" data-source="tnow" data-field="net" data-row="0">—</div></div>
+        <div><span class="ms-sub">التارجت</span><div class="ms-mid ms-num" data-draw="ttar" data-source="tnow" data-field="target" data-row="0">—</div></div>
+        <div><span class="ms-sub">المطلوب في اليوم</span><div class="ms-mid ms-num" data-draw="tneed" data-source="tnow" data-field="need" data-row="0">—</div></div>
+        <div><span class="ms-sub">متوسط آخر 7 أيام</span><div class="ms-mid ms-num" data-draw="tavg" data-source="tnow" data-field="avg7" data-row="0">—</div></div>
+        <div><span class="ms-sub">متوقع نقفل على</span><div class="ms-mid ms-num" data-draw="tfc" data-source="tnow" data-field="forecast_pct" data-row="0">—</div></div>
+      </div>
+      <div class="ms-track" data-draw="track" data-source="tnow"></div>
+      <p class="ms-sub">الخط الأبيض هو المفروض نكون فين النهارده. التوقع = المحقق + متوسط آخر 7 أيام × الأيام الباقية.</p>
+    </div>
+    <div class="ms-kpis" id="kpis">
+      <div class="ms-kpi"><span class="ms-sub">صافي الفترة</span><b class="ms-num" data-draw="k-net" data-source="total" data-field="net" data-row="0">—</b><span class="ms-sub">بعد المرتجع</span></div>
+      <div class="ms-kpi"><span class="ms-sub">النمو عن السنة اللي فاتت</span><b class="ms-num" data-draw="k-growth" data-source="total" data-field="growth" data-row="0">—</b><span class="ms-sub">للفروع اللي كانت شغالة وقتها</span></div>
+      <div class="ms-kpi"><span class="ms-sub">نسبة المرتجع</span><b class="ms-num" data-draw="k-ret" data-source="total" data-field="ret" data-row="0">—</b><span class="ms-sub">كانت <span class="ms-num" data-draw="k-retly" data-source="total" data-field="ret_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
+      <div class="ms-kpi" data-cost><span class="ms-sub">هامش الربح</span><b class="ms-num" data-draw="k-mar" data-source="total" data-field="margin" data-row="0">—</b><span class="ms-sub">كان <span class="ms-num" data-draw="k-marly" data-source="total" data-field="margin_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
+      <div class="ms-kpi"><span class="ms-sub">الخصم من سعر القايمة</span><b class="ms-num" data-draw="k-disc" data-source="total" data-field="disc" data-row="0">—</b><span class="ms-sub">كان <span class="ms-num" data-draw="k-discly" data-source="total" data-field="disc_ly" data-row="0">—</span> السنة اللي فاتت</span></div>
+      <div class="ms-kpi"><span class="ms-sub">متوسط الفاتورة</span><b class="ms-num" data-draw="k-atv" data-source="total" data-field="atv" data-row="0">—</b><span class="ms-sub"><span class="ms-num" data-draw="k-inv" data-source="total" data-field="invoices" data-row="0">—</span> فاتورة</span></div>
+    </div>
+    <div class="ms-card" id="alerts-card" data-embeddable>
+      <div><h2 id="alerts-h">محتاج تدخل منك</h2><p class="ms-sub">عن الشهر الحالي. الفرع بيظهر لو: متوقع يقفل تحت 85% من التارجت، أو نازل أكتر من 15% عن السنة اللي فاتت، أو مرتجعه فوق 30%، أو آخر 7 أيام نزلوا أكتر من 25%.</p></div>
+      <ul class="ms-alerts" data-draw="alerts" data-source="alerts"></ul>
+    </div>
+    <div class="ms-card" id="daily-card" data-embeddable>
+      <div><h2 id="daily-h">صافي المبيعات يوم بيوم</h2><div class="ms-key ms-sub"><span><i></i>السنة دي</span><span><i class="ly"></i>نفس اليوم السنة اللي فاتت</span></div></div>
+      <div class="ms-chart" data-draw="daily" data-source="daily"></div>
+    </div>
+  </section>
+
+  <section class="ms-page" id="branches" hidden>
+    <div class="ms-card"><div><h2 id="br-h">أداء الفروع في الفترة المختارة</h2><p class="ms-sub">دوس على عنوان أي عمود للترتيب. قطع/فاتورة محسوبة على القطع الصافية بعد المرتجع.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="branches" data-source="branches" data-row-key="branch"><thead><tr><th data-field="branch">الفرع</th><th data-field="net" aria-sort="descending"><button type="button">الصافي</button></th><th data-field="share"><button type="button">النسبة</button></th><th data-field="ly"><button type="button">السنة اللي فاتت</button></th><th data-field="growth"><button type="button">النمو</button></th><th data-field="ret"><button type="button">المرتجع</button></th><th data-field="ret_ly"><button type="button">المرتجع السنة اللي فاتت</button></th><th data-cost data-field="margin"><button type="button">الهامش</button></th><th data-field="disc"><button type="button">الخصم</button></th><th data-field="invoices"><button type="button">الفواتير</button></th><th data-field="atv"><button type="button">متوسط الفاتورة</button></th><th data-field="upt"><button type="button">قطع/فاتورة</button></th></tr></thead><tbody data-draw="t-branches"></tbody></table></div></div>
+  </section>
+
+  <section class="ms-page" id="target" hidden>
+    <div class="ms-card"><div><h2 id="tg-h">تارجت الشهر لكل فرع</h2><p class="ms-sub">التارجت من شيت Branch Target Tracker. الفرق = المحقق ناقص اللي المفروض يكون اتحقق لحد النهارده.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="tgt" data-source="tgt" data-row-key="branch"><thead><tr><th data-field="branch">الفرع</th><th data-field="target"><button type="button">التارجت</button></th><th data-field="net"><button type="button">المحقق</button></th><th data-field="pct" aria-sort="descending"><button type="button">التحقيق</button></th><th data-field="gap"><button type="button">الفرق</button></th><th data-field="need"><button type="button">المطلوب/يوم</button></th><th data-field="avg7"><button type="button">متوسط آخر 7 أيام</button></th><th data-field="forecast"><button type="button">التوقع</button></th><th data-field="forecast_pct"><button type="button">التوقع %</button></th></tr></thead><tbody data-draw="t-tgt"></tbody></table></div></div>
+  </section>
+
+  <section class="ms-page" id="staff" hidden>
+    <div class="ms-card"><div><h2 id="st-h">ترتيب البياعين في الفترة المختارة</h2><p class="ms-sub">أول 60 بياع. المبيعات محسوبة على الاسم المسجل على الفاتورة دلوقتي.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="staff" data-source="staff" data-row-key="name,branch"><thead><tr><th data-field="name">البياع</th><th data-field="branch">الفرع</th><th data-field="net" aria-sort="descending"><button type="button">الصافي</button></th><th data-field="bshare"><button type="button">من مبيعات الفرع</button></th><th data-field="ret"><button type="button">المرتجع</button></th><th data-field="invoices"><button type="button">الفواتير</button></th><th data-field="atv"><button type="button">متوسط الفاتورة</button></th><th data-field="upt"><button type="button">قطع/فاتورة</button></th><th data-field="disc"><button type="button">الخصم</button></th><th data-field="days"><button type="button">أيام بيع</button></th></tr></thead><tbody data-draw="t-staff"></tbody></table></div></div>
+  </section>
+
+  <section class="ms-page" id="hours" hidden>
+    <div class="ms-card" data-embeddable id="hours-card"><div><h2 id="hr-h">أقوى ساعات البيع لكل فرع</h2><p class="ms-sub">متوسط المبيعات قبل المرتجع في الساعة بالألف جنيه، آخر 7 أيام. اللون الأغمق = أقوى ساعة في نفس الفرع. استخدمها في توزيع الشيفتات والبريك.</p></div>
+      <div class="ms-scroll" data-draw="heat" data-source="hourly_avg"></div></div>
+  </section>
+
+  <section class="ms-page" id="cats" hidden>
+    <div class="ms-card"><div><h2 id="ct-h">الكاتيجوري: اللي بيتباع قدام اللي في الفرع</h2><p class="ms-sub">المبيعات آخر 7 أيام والستوك الحالي في الفروع. الستوك يكفي = الستوك ÷ قطع آخر 7 أيام.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="cats" data-source="cats" data-row-key="group"><thead><tr><th data-field="group">الكاتيجوري</th><th data-field="value" aria-sort="descending"><button type="button">صافي المبيعات</button></th><th data-field="vshare"><button type="button">نسبة المبيعات</button></th><th data-field="qty"><button type="button">قطع</button></th><th data-field="stock"><button type="button">الستوك</button></th><th data-field="sshare"><button type="button">نسبة الستوك</button></th><th data-field="weeks"><button type="button">يكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-cats"></tbody></table></div></div>
+  </section>
+
+  <section class="ms-page" id="models" hidden>
+    <div class="ms-card" data-all><div><h2 id="mv-h">تحويلات مقترحة بين الفروع</h2><p class="ms-sub">الموديل باع قطعتين أو أكتر في الفرع آخر 7 أيام وفاضل منه قطعة أو مفيش، وفيه فرع تاني عنده 4 أو أكتر وما باعش منه. راجع المقاسات والألوان قبل التحويل.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="moves" data-source="moves" data-row-key="model,to"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="to">الفرع المحتاج</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="left"><button type="button">فاضل عنده</button></th><th data-field="from">ياخد من</th><th data-field="avail"><button type="button">ستوك الفرع ده</button></th><th data-field="send"><button type="button">حوّل</button></th></tr></thead><tbody data-draw="t-moves"></tbody></table></div></div>
+    <div class="ms-card"><div><h2 id="md-h">أكتر 40 موديل بيع آخر 7 أيام</h2></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="models" data-source="models" data-row-key="model"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="qty" aria-sort="descending"><button type="button">قطع</button></th><th data-field="value"><button type="button">الصافي</button></th><th data-field="stock"><button type="button">ستوك الفروع</button></th><th data-field="weeks"><button type="button">يكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-models"></tbody></table></div></div>
+  </section>
+
+  <section class="ms-page" id="sizes" hidden>
+    <p class="ms-sub" id="sz-wait" hidden>التاب ده مستني أول تشغيل لسحب المقاسات والستور من السيستم . أول ما يشتغل الأرقام هتظهر هنا لوحدها.</p>
+    <p class="ms-sub" id="sz-ok" hidden>آخر سحب للمقاسات والستور <span class="ms-num" data-draw="sz-upd" data-source="nw_status" data-field="value" data-where="key=updated">—</span></p>
+    <div class="ms-card"><div><h2 id="sz-h">مقاسات خلصت في الفرع وهي بتتباع</h2><p class="ms-sub">المقاس اتباع في الفرع آخر 14 يوم وستوكه دلوقتي صفر. أول 200 مقاس حسب البيع. "جاي له" = في تحويل لسه مسودة. ستوك ستور على مستوى الموديل كله، فراجع اللون والمقاس هناك.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="szmiss" data-source="szmiss" data-row-key="key"><thead><tr><th data-field="model">الموديل</th><th data-field="color">اللون</th><th data-field="size">المقاس</th><th data-field="branch">الفرع</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="incoming"><button type="button">جاي له</button></th><th data-field="source">هات من</th><th data-field="main"><button type="button">مخزن سينس</button></th><th data-field="masaken"><button type="button">مساكن الجامعة</button></th><th data-field="donor_qty"><button type="button">أعلى فرع</button></th><th data-field="store"><button type="button">ستور (الموديل)</button></th></tr></thead><tbody data-draw="t-szmiss"></tbody></table></div></div>
+    <div class="ms-card" data-all><div><h2 id="sr-h">الموديلات المطلوبة: سينس قدام ستور</h2><p class="ms-sub">مبيعات آخر 14 يوم لكل الفروع. ستور = Store + مساكن الجامعة (ستور)، على مستوى الموديل من غير لون أو مقاس. "—" يعني مفيش ستوك بكود الموديل ده في المخزنين دول.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="szstore" data-source="szstore" data-row-key="key"><thead><tr><th data-field="model">الموديل</th><th data-field="group">الكاتيجوري</th><th data-field="sold" aria-sort="descending"><button type="button">باع</button></th><th data-field="branches"><button type="button">ستوك الفروع</button></th><th data-field="main"><button type="button">مخزن سينس</button></th><th data-field="masaken"><button type="button">مساكن الجامعة</button></th><th data-field="store"><button type="button">ستور</button></th><th data-field="weeks"><button type="button">الفروع تكفي (أسبوع)</button></th></tr></thead><tbody data-draw="t-szstore"></tbody></table></div></div>
+    <div class="ms-card"><div><h2 id="tr-h">تحويلات معلقة (مسودات)</h2><p class="ms-sub">تحويلات آخر 30 يوم اللي لسه ما اتأكدتش على السيستم، الأقدم الأول.</p></div>
+      <div class="ms-scroll"><table class="ms-t" data-table="szdraft" data-source="szdraft" data-row-key="key"><thead><tr><th data-field="name">التحويل</th><th data-field="date">التاريخ</th><th data-field="from">من</th><th data-field="to">إلى</th><th data-field="qty"><button type="button">قطع</button></th><th data-field="age" aria-sort="descending"><button type="button">معلق من (يوم)</button></th></tr></thead><tbody data-draw="t-szdraft"></tbody></table></div></div>
+  </section>
+</div>
+</div>
+<script>window.onerror=function(m,u,l){var w=document.getElementById('wait');if(w&&!w.hidden){w.textContent='التطبيق ما فتحش على الجهاز ده. صوّر الشاشة وابعتها: '+m+' ('+l+') '+navigator.userAgent}}</script><script src="app.js"></script></body></html>
