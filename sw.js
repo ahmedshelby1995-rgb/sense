@@ -1,11 +1,11 @@
-const V = 'sense-v29', SHELL = ['./', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'cairo-ar.woff2', 'cairo-la.woff2', 'team/', 'team/team.js'];
-self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
+const V = 'sense-v30', SHELL = ['./', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'cairo-ar.woff2', 'cairo-la.woff2', 'team/', 'team/team.js'];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((u) => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('sense-v') && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 /* ملفات التطبيق بس. الأرقام عمرها ما بتتخزن على الموبايل */
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   /* بيفتح من الموبايل على طول، وبيجيب التحديث في الخلفية للمرة الجاية */
-  const net = fetch(e.request).then((r) => { if (r.ok && !r.redirected) { const c = r.clone(); return caches.open(V).then((x) => x.put(e.request, c)).then(() => r); } return r; });
+  const net = fetch(e.request, {cache: 'no-cache'}).then((r) => { if (r.ok && !r.redirected) { const c = r.clone(); return caches.open(V).then((x) => x.put(e.request, c)).then(() => r); } return r; });
   e.waitUntil(net.catch(() => {}));
   e.respondWith(caches.open(V).then((c) => c.match(e.request.mode === 'navigate' ? (new URL(e.request.url).pathname.includes('/team/') ? 'team/' : './') : e.request, {ignoreSearch: true})).then((r) => r || net));
 });
