@@ -1,4 +1,4 @@
-const V = 'sense-v30', SHELL = ['./', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'cairo-ar.woff2', 'cairo-la.woff2', 'team/', 'team/team.js'];
+const V = 'sense-v31', SHELL = ['./', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'cairo-ar.woff2', 'cairo-la.woff2', 'team/', 'team/team.js'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((u) => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('sense-v') && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 /* ملفات التطبيق بس. الأرقام عمرها ما بتتخزن على الموبايل */
